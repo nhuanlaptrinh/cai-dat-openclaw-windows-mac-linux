@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cai Dat OpenClaw"
+  short_description: "Cai OpenClaw Windows, macOS, Linux"
+  default_prompt: "Use $cai-dat-openclaw-windows-mac-linux to install OpenClaw on this Windows, MacBook, or Linux computer with dashboard http://127.0.0.1:18789/, token chatbot, Python/pip, optional DeepSeek, and no automatic Codex CLI install/login."
