@@ -8,6 +8,9 @@ description: "Cai dat, sua loi, hoac chuan hoa OpenClaw tren Windows, macOS/MacB
 ## Defaults
 
 - Dashboard URL must always be `http://127.0.0.1:18789/`.
+- OpenClaw CLI must always be installed as npm package version `openclaw@2026.6.10` when the user does not explicitly specify another OpenClaw version.
+- Treat `openclaw@2026.6.10` as mandatory default behavior for every install/repair/setup request, including vague requests such as "install OpenClaw", "setup OpenClaw", or "repair OpenClaw".
+- Do not use a floating latest tag or any other OpenClaw version unless the user explicitly names that version in the current request.
 - Gateway port must default to `18789`.
 - Gateway bind must default to `loopback` so only the local computer can connect.
 - Gateway auth mode must default to `token`.
@@ -23,11 +26,12 @@ description: "Cai dat, sua loi, hoac chuan hoa OpenClaw tren Windows, macOS/MacB
 ## Workflow
 
 1. Detect the operating system first.
-2. On Windows, prefer `scripts/install_openclaw_windows.ps1`.
-3. On macOS/MacBook, prefer `scripts/install_openclaw_macos.sh`.
-4. On Linux, prefer `scripts/install_openclaw_linux.sh`.
-5. If installing on a different machine, copy or reference the skill folder and run the matching script from that machine.
-6. After install, tell the user to install/log in separately with official Codex CLI when they want ChatGPT/Codex account auth.
+2. If the user does not explicitly name an OpenClaw version, use the mandatory default version `2026.6.10`.
+3. On Windows, prefer `scripts/install_openclaw_windows.ps1`.
+4. On macOS/MacBook, prefer `scripts/install_openclaw_macos.sh`.
+5. On Linux, prefer `scripts/install_openclaw_linux.sh`.
+6. If installing on a different machine, copy or reference the skill folder and run the matching script from that machine.
+7. After install, tell the user to install/log in separately with official Codex CLI when they want ChatGPT/Codex account auth.
 
 ### Windows
 
@@ -144,7 +148,7 @@ winget install --id OpenJS.NodeJS.LTS --exact --accept-package-agreements --acce
 winget install --id Python.Python.3.12 --exact --accept-package-agreements --accept-source-agreements --disable-interactivity
 python -m ensurepip --upgrade
 python -m pip install --upgrade pip
-npm install -g openclaw@latest
+npm install -g openclaw@2026.6.10
 openclaw onboard --non-interactive --accept-risk --mode local --auth-choice skip --skip-channels --skip-search --skip-skills --install-daemon --skip-health --gateway-bind loopback --gateway-auth token --gateway-port 18789 --gateway-token chatbot
 openclaw onboard --non-interactive --accept-risk --mode local --auth-choice deepseek-api-key --deepseek-api-key $env:DEEPSEEK_API_KEY --skip-channels --skip-search --skip-skills --install-daemon --skip-health --gateway-bind loopback --gateway-auth token --gateway-port 18789 --gateway-token chatbot
 openclaw config set gateway.auth.token chatbot
@@ -161,7 +165,7 @@ fi
 brew install node python
 python3 -m ensurepip --upgrade || true
 python3 -m pip install --upgrade pip --break-system-packages || python3 -m pip install --upgrade pip
-npm install -g openclaw@latest
+npm install -g openclaw@2026.6.10
 openclaw onboard --non-interactive --accept-risk --mode local --auth-choice skip --skip-channels --skip-search --skip-skills --install-daemon --skip-health --gateway-bind loopback --gateway-auth token --gateway-port 18789 --gateway-token chatbot
 openclaw onboard --non-interactive --accept-risk --mode local --auth-choice deepseek-api-key --deepseek-api-key "$DEEPSEEK_API_KEY" --skip-channels --skip-search --skip-skills --install-daemon --skip-health --gateway-bind loopback --gateway-auth token --gateway-port 18789 --gateway-token chatbot
 openclaw config set gateway.auth.token chatbot
@@ -174,7 +178,7 @@ Use these Linux commands only when the bundled shell script cannot run:
 ```bash
 sudo apt-get update
 sudo apt-get install -y curl ca-certificates python3 python3-pip nodejs npm
-sudo npm install -g openclaw@latest
+sudo npm install -g openclaw@2026.6.10
 openclaw onboard --non-interactive --accept-risk --mode local --auth-choice skip --skip-channels --skip-search --skip-skills --install-daemon --skip-health --gateway-bind loopback --gateway-auth token --gateway-port 18789 --gateway-token chatbot
 openclaw config set gateway.auth.token chatbot
 openclaw gateway restart

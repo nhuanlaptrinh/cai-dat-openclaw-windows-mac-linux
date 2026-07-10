@@ -9,6 +9,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 $DashboardUrl = "http://127.0.0.1:$Port/"
+$OpenClawVersion = "2026.6.10"
 
 function Write-Step {
   param([string]$Message)
@@ -109,8 +110,8 @@ function Ensure-OpenClaw {
   Add-UserPath (Join-Path $env:APPDATA "npm")
   Refresh-Path
 
-  Write-Step "Installing OpenClaw CLI"
-  npm install -g openclaw@latest
+  Write-Step "Installing OpenClaw CLI $OpenClawVersion"
+  npm install -g "openclaw@$OpenClawVersion"
   Refresh-Path
 
   if (-not (Get-Command openclaw -ErrorAction SilentlyContinue)) {
@@ -215,6 +216,7 @@ function Restart-Gateway {
 Write-Step "OpenClaw Windows classroom installer"
 Write-Host "Dashboard will be: $DashboardUrl"
 Write-Host "Gateway token will be: $Token"
+Write-Host "OpenClaw version will be: $OpenClawVersion"
 
 Ensure-Node
 Ensure-PythonPip

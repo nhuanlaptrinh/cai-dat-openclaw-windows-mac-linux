@@ -6,6 +6,7 @@ PORT="${PORT:-18789}"
 BIND="${BIND:-loopback}"
 SKIP_CODEX="${SKIP_CODEX:-0}"
 SKIP_DEEPSEEK="${SKIP_DEEPSEEK:-0}"
+OPENCLAW_VERSION="${OPENCLAW_VERSION:-2026.6.10}"
 DASHBOARD_URL="http://127.0.0.1:${PORT}/"
 
 step() {
@@ -72,8 +73,8 @@ ensure_python_pip() {
 }
 
 ensure_openclaw() {
-  step "Installing OpenClaw CLI"
-  npm install -g openclaw@latest
+  step "Installing OpenClaw CLI ${OPENCLAW_VERSION}"
+  npm install -g "openclaw@${OPENCLAW_VERSION}"
   openclaw --version
 }
 
@@ -182,6 +183,7 @@ restart_gateway() {
 step "OpenClaw macOS classroom installer"
 echo "Dashboard will be: ${DASHBOARD_URL}"
 echo "Gateway token will be: ${TOKEN}"
+echo "OpenClaw version will be: ${OPENCLAW_VERSION}"
 
 ensure_macos
 ensure_homebrew
